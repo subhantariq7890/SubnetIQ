@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SubnetIQ, a local IPv4 subnet analysis tool.">
+  <title>SubnetIQ — IPv4 Subnet Calculator</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">S<span>IQ</span></span><span>Subnet<span class="accent">IQ</span></span></div>
+    <div class="local-status"><span class="dot"></span> Local calculation · IPv4</div>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>IPv4 subnet calculator</h1>
+      <p>Analyze addressing, CIDR ranges and binary network boundaries.</p>
+    </div>
+    <div class="workspace">
+      <section class="panel input-panel">
+        <h2>Network input</h2>
+        <form id="subnet-form">
+          <label for="ip">IPv4 address</label>
+          <input id="ip" name="ip" value="192.168.1.50" required spellcheck="false" autocomplete="off" placeholder="192.168.1.50">
+          <label for="mask">CIDR prefix or subnet mask</label>
+          <input id="mask" name="mask" value="/24" required spellcheck="false" autocomplete="off" placeholder="/24 or 255.255.255.0">
+          <button class="primary" type="submit">Analyze subnet <span aria-hidden="true">→</span></button>
+          <p class="error" id="error" role="alert" hidden></p>
+        </form>
+        <div class="samples">
+          <h3>Try an example</h3>
+          <button data-ip="192.168.100.10" data-mask="/24">Home lab <span>/24</span></button>
+          <button data-ip="10.10.8.75" data-mask="/26">Department <span>/26</span></button>
+          <button data-ip="172.16.0.40" data-mask="/31">Point-to-point <span>/31</span></button>
+        </div>
+        <div class="privacy"><span class="dot"></span><span>All calculations run on your computer. No network scanning or internet requests.</span></div>
+      </section>
+      <section class="results" aria-label="Subnet analysis">
+        <div class="metrics">
+          <article class="metric panel"><span>Network CIDR</span><strong id="cidr">—</strong></article>
+          <article class="metric panel"><span>Usable hosts</span><strong id="usable_hosts">—</strong></article>
+          <article class="metric panel"><span>Address type</span><strong id="classification">—</strong></article>
+        </div>
+        <section class="panel detail">
+          <div class="section-header"><h2>Address breakdown</h2><button class="small" id="copy" type="button" disabled>Copy report</button></div>
+          <dl class="fields">
+            <div><dt>IP address</dt><dd id="ip-result">—</dd></div>
+            <div><dt>Subnet mask</dt><dd id="mask-result">—</dd></div>
+            <div><dt>Wildcard mask</dt><dd id="wildcard">—</dd></div>
+            <div><dt>Network address</dt><dd id="network">—</dd></div>
+            <div><dt>Broadcast address</dt><dd id="broadcast">—</dd></div>
+            <div><dt>First usable host</dt><dd id="first_host">—</dd></div>
+            <div><dt>Last usable host</dt><dd id="last_host">—</dd></div>
+            <div><dt>Total IPv4 addresses</dt><dd id="total_addresses">—</dd></div>
+          </dl>
+          <p id="note" class="note"></p>
+          <p id="copy-status" class="copy-status" role="status"></p>
+        </section>
+        <section class="panel binary">
+          <div class="section-header"><h2>Binary boundary</h2><span id="bit-count" class="muted"></span></div>
+          <div class="legend"><span><i class="network-swatch"></i> Network bits</span><span><i class="host-swatch"></i> Host bits</span></div>
+          <div class="bitrow"><span>IP</span><div id="ip-bits" class="bits" aria-label="IP address in binary"></div></div>
+          <div class="bitrow"><span>Mask</span><div id="mask-bits" class="bits" aria-label="Subnet mask in binary"></div></div>
+        </section>
+      </section>
+    </div>
+  </main>
+  <footer>SubnetIQ <span>•</span> Python standard library <span>•</span> IPv4 only</footer>
+</body>
+</html>
